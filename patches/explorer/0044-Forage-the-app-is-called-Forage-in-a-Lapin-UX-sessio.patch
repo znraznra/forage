@@ -1,0 +1,94 @@
+From 8857b8868c57690b33307f1ed93d781cb812484b Mon Sep 17 00:00:00 2001
+From: Znra <14328425+znraznra@users.noreply.github.com>
+Date: Thu, 24 Dec 2026 18:06:13 +0800
+Subject: [PATCH] Forage: the app is called Forage in a Lapin UX session
+
+In a Lapin UX session the window title says Forage, the menu says About
+Forage, and the About page shows Forage's own version (FORAGE_VERSION, set by
+its package) with links to Forage and Lapin UX. The COSMIC Files credit and
+GPL-3.0-only licence stay. COSMIC's own session keeps COSMIC Files and its
+About page.
+
+Lapin's own settings keep their dev.lapinux.Explorer name, so mapped drives,
+columns and sorting carry over.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/app.rs    |  7 ++++---
+ src/config.rs | 19 +++++++++----------
+ 2 files changed, 13 insertions(+), 13 deletions(-)
+
+diff --git a/src/app.rs b/src/app.rs
+index 0f6377e..115d3cc 100644
+--- a/src/app.rs
++++ b/src/app.rs
+@@ -3927,18 +3927,19 @@ impl Application for App {
+         });
+ 
+         let about = if crate::config::lapin_session() {
+-            // Lapin UX (#173): Lapin's own details, with the credit and the
++            // Lapin UX (#173): Forage's own details, with the credit and the
+             // licence to COSMIC Files kept.
+             About::default()
+-                .name("Lapin Explorer")
++                .name("Forage")
+                 .icon(icon::from_name(Self::APP_ID))
+-                .version(crate::config::lapin_version())
++                .version(crate::config::forage_version())
+                 .author("Lapin UX")
+                 .comments("The file explorer of Lapin UX, based on COSMIC Files by System76.")
+                 .copyright("Based on COSMIC Files by System76, GPL-3.0-only")
+                 .license("GPL-3.0-only")
+                 .license_url("https://spdx.org/licenses/GPL-3.0-only")
+                 .links([
++                    ("Forage", "https://github.com/znraznra/forage"),
+                     ("Lapin UX", "https://github.com/znraznra/lapin-ux"),
+                     ("Support", "https://github.com/znraznra/lapin-ux/issues"),
+                     ("COSMIC Files (upstream)", "https://github.com/pop-os/cosmic-files"),
+diff --git a/src/config.rs b/src/config.rs
+index d77eb78..c734a7f 100644
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -562,11 +562,11 @@ pub fn home_folder_label() -> String {
+     crate::fl!("home")
+ }
+ 
+-/// Lapin UX (#173): the app's own name. Lapin's session calls it Explorer;
++/// Lapin UX (#173): the app's own name. Lapin's session calls it Forage;
+ /// COSMIC's own session keeps COSMIC Files.
+ pub fn app_name() -> String {
+     if lapin_session() {
+-        "Explorer".to_string()
++        "Forage".to_string()
+     } else {
+         crate::fl!("cosmic-files")
+     }
+@@ -575,18 +575,17 @@ pub fn app_name() -> String {
+ /// Lapin UX (#173): the menu entry that opens the About page.
+ pub fn about_label() -> String {
+     if lapin_session() {
+-        "About Lapin Explorer".to_string()
++        "About Forage".to_string()
+     } else {
+         crate::fl!("menu-about")
+     }
+ }
+ 
+-/// Lapin UX (#173): the version Lapin UX installed (the package's own version
+-/// file), or this crate's version when it isn't there.
+-pub fn lapin_version() -> String {
+-    std::fs::read_to_string("/usr/share/lapin-ux/version")
+-        .ok()
+-        .map(|v| v.trim().to_string())
++/// Lapin UX (#173): Forage's own version, set by its package at build time
++/// (FORAGE_VERSION), or this crate's version for a build outside the package.
++pub fn forage_version() -> String {
++    option_env!("FORAGE_VERSION")
+         .filter(|v| !v.is_empty())
+-        .unwrap_or_else(|| env!("CARGO_PKG_VERSION").to_string())
++        .unwrap_or(env!("CARGO_PKG_VERSION"))
++        .to_string()
+ }
+-- 
+2.56.1
+
