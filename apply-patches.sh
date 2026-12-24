@@ -1,5 +1,5 @@
 #!/bin/sh
-# Apply the Lapin UX File Explorer patches to a COSMIC Files checkout.
+# Apply Forage's patches (Lapin UX's file explorer) to a COSMIC Files checkout.
 #
 # Usage: ./apply-patches.sh <cosmic-files checkout>
 #
